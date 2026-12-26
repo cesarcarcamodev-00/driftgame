@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drift skidpad prototype</title>
+<meta name="claude:search" content="A 3D drifting game prototype with realistic tire physics. Drive a rear-wheel-drive coupe around an open skidpad at dusk, seen from a chase camera, using touch controls or a keyboard. A tuning panel changes grip, power, steering help and weight transfer while you drive. Also: car drift simulator, racing game, driving physics sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2c2440">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+</head>
+<body>
+<canvas id="view" aria-label="Drift skidpad, seen from behind the car"></canvas>
+
+<div id="hud">
+  <div id="drift"><b id="angle">0°</b><span>drift angle</span></div>
+  <div id="dash">
+    <b id="gear">1</b>
+    <div><b id="speed">0</b><span>km/h</span></div>
+    <i><i id="rpm"></i></i>
+  </div>
+</div>
+
+<nav>
+  <button id="reset">Reset</button>
+  <button id="tune" aria-expanded="false" aria-controls="panel">Tune</button>
+</nav>
+
+<div id="touch">
+  <div id="steer" aria-label="Steering: slide left or right"><div id="track"><i id="knob"></i><span>Slide to steer</span></div></div>
+  <div id="pedals">
+    <div id="clutch">Clutch kick</div>
+    <div id="handbrake">Hand&shy;brake</div>
+    <div id="brake">Brake</div>
+    <div id="gas"><span>Gas</span></div>
+  </div>
+</div>
+<p id="keys">Arrows or WASD to drive, Space for handbrake, C for clutch kick, R to reset</p>
+
+<aside id="panel" aria-label="Tuning" hidden>
+  <header><h1>Tuning</h1><button id="defaults">Restore defaults</button><button id="close">Done</button></header>
+  <p>Driver help</p>
+  <div id="presets"></div>
+  <div id="sliders"></div>
+</aside>
+
+<p id="error" hidden>This game needs WebGL, which this browser has turned off or doesn't support. Try another browser.</p>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
